@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "ضَغْط الصوت — أوبسيديان",
+  "short_name": "ضغط الصوت",
+  "description": "تطبيق ويب تقدمي (PWA) لضغط الملفات الصوتية محليًا داخل المتصفح بالكامل وبخصوصية تامة دون خادم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0d10",
+  "theme_color": "#0d0d10",
+  "categories": ["music", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c4b5fd'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%235b21b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230d0d10'/%3E%3Cpolygon points='256,64 410,160 368,388 256,448 144,388 102,160' fill='%2316161d' stroke='url(%23g)' stroke-width='20' stroke-linejoin='round'/%3E%3Cpath d='M180 256v-36M218 296v-116M256 336v-196M294 288v-100M332 268v-60' stroke='%23c4b5fd' stroke-width='24' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23c4b5fd'/%3E%3Cstop offset='50%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%235b21b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='%230d0d10'/%3E%3Cpolygon points='256,80 396,168 358,376 256,432 154,376 116,168' fill='%2316161d' stroke='url(%23g)' stroke-width='20' stroke-linejoin='round'/%3E%3Cpath d='M184 256v-32M220 292v-108M256 328v-180M292 284v-92M328 266v-56' stroke='%23c4b5fd' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
