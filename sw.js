@@ -1,4 +1,4 @@
-const CACHE_NAME = "sawt-obsidian-v1";
+const CACHE_NAME = "sawt-obsidian-v2";
 const ASSETS = [
   "./",
   "./index.html",

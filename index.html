@@ -104,6 +104,14 @@
       box-shadow:
         0 10px 28px rgba(0, 0, 0, .55),
         inset 0 1px 0 rgba(196, 181, 253, .16);
+      user-select: none;
+      transition: transform .15s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .logo.pulse {
+      transform: scale(1.06);
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 28px rgba(157, 116, 247, .45);
     }
 
     .logo svg { width: 32px; height: 32px; }
@@ -178,7 +186,13 @@
       border-radius: 999px;
     }
 
-    /* ---------- الإعدادات المتقدمة (<details>) ---------- */
+    .badge-pill.cloud {
+      color: var(--success);
+      background: var(--success-soft);
+      border-color: rgba(52, 211, 153, .32);
+    }
+
+    /* ---------- الإعدادات القابلة للطي (<details>) ---------- */
 
     .settings { padding: 0; overflow: hidden; }
 
@@ -254,6 +268,9 @@
       color: var(--muted);
     }
 
+    input[type="text"],
+    input[type="password"],
+    input[type="url"],
     input[type="number"],
     select {
       width: 100%;
@@ -274,6 +291,8 @@
       box-shadow: 0 0 0 3px rgba(157, 116, 247, .18);
     }
 
+    input::placeholder { color: #54546b; }
+
     select {
       appearance: none;
       -webkit-appearance: none;
@@ -283,6 +302,39 @@
       background-position: left 12px center;
       background-size: 18px;
     }
+
+    .token-row { display: flex; gap: 8px; align-items: stretch; }
+    .token-row input { flex: 1; min-width: 0; }
+    .token-row .ghost { flex: 0 0 auto; width: auto; margin: 0; min-height: 46px; padding: 0 14px; font-size: .82rem; }
+
+    .repo-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #101016;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .repo-pill-row strong { color: var(--accent-bright); font-size: .82rem; }
+
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: .76rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .link-btn:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
 
     .toggles {
       display: grid;
@@ -306,21 +358,9 @@
 
     .toggle-row:hover { border-color: var(--line-hi); }
 
-    .toggle-copy {
-      display: grid;
-      gap: 1px;
-    }
-
-    .toggle-copy strong {
-      font-size: .84rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .toggle-copy small {
-      font-size: .74rem;
-      color: var(--muted);
-    }
+    .toggle-copy { display: grid; gap: 1px; }
+    .toggle-copy strong { font-size: .84rem; font-weight: 600; color: var(--text); }
+    .toggle-copy small { font-size: .74rem; color: var(--muted); }
 
     .switch {
       position: relative;
@@ -329,12 +369,7 @@
       height: 24px;
     }
 
-    .switch input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+    .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
 
     .switch-track {
       position: absolute;
@@ -380,6 +415,13 @@
       margin-top: 14px;
     }
 
+    .settings-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .hint {
       flex: 1 1 200px;
       margin: 0;
@@ -398,8 +440,10 @@
     }
 
     .saved.show { opacity: 1; }
+    .saved.error { color: var(--danger); }
+    .saved.warn { color: var(--warn); }
 
-    /* ---------- التبويبات ---------- */
+    /* ---------- التبويبات ومبدّل المحرك ---------- */
 
     .mode-tabs {
       display: grid;
@@ -420,7 +464,7 @@
       background: transparent;
       color: var(--muted);
       font: inherit;
-      font-size: .85rem;
+      font-size: .84rem;
       font-weight: 700;
       cursor: pointer;
       transition: background .2s, color .2s, border-color .2s;
@@ -433,7 +477,25 @@
       box-shadow: inset 0 1px 0 rgba(196, 181, 253, .08);
     }
 
+    .mode-tab.cloud-active[aria-selected="true"] {
+      border-color: rgba(52, 211, 153, .45);
+      color: var(--success);
+    }
+
     .mode-tab:disabled { opacity: .5; cursor: not-allowed; }
+
+    .url-note {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #0f0f14;
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .url-note strong { color: var(--text); }
 
     /* ---------- منطقة اختيار الملفات ---------- */
 
@@ -488,6 +550,12 @@
       font-size: .77rem;
     }
 
+    .chunk-hint {
+      margin: 8px 0 0;
+      font-size: .76rem;
+      color: var(--accent-bright);
+    }
+
     /* ---------- قائمة الملفات المختارة ---------- */
 
     .queue {
@@ -514,12 +582,7 @@
       background: rgba(157, 116, 247, .08);
     }
 
-    .queue-info {
-      min-width: 0;
-      display: grid;
-      gap: 1px;
-    }
-
+    .queue-info { min-width: 0; display: grid; gap: 1px; }
     .queue-info strong {
       font-size: .84rem;
       font-weight: 600;
@@ -527,11 +590,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .queue-info small {
-      color: var(--muted);
-      font-size: .73rem;
-    }
+    .queue-info small { color: var(--muted); font-size: .73rem; }
 
     .queue-remove {
       flex: 0 0 auto;
@@ -671,17 +730,8 @@
       transition: border-color .18s, background .18s, color .18s;
     }
 
-    .preset strong {
-      font-size: .78rem;
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .preset span {
-      font-size: .68rem;
-      color: var(--muted);
-    }
-
+    .preset strong { font-size: .78rem; color: var(--text); font-weight: 700; }
+    .preset span { font-size: .68rem; color: var(--muted); }
     .preset:hover { border-color: var(--line-hi); }
 
     .preset.active {
@@ -740,7 +790,6 @@
     }
 
     .chip:hover { border-color: var(--line-hi); color: var(--text); }
-
     .chip.active {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -922,11 +971,7 @@
       margin-bottom: 12px;
     }
 
-    .results-head h3 {
-      margin: 0;
-      font-size: .98rem;
-    }
-
+    .results-head h3 { margin: 0; font-size: .98rem; }
     .results-list { display: grid; gap: 10px; }
 
     .result-card {
@@ -969,11 +1014,7 @@
     }
 
     .result-meta { display: grid; min-width: 0; gap: 2px; }
-    .result-meta strong {
-      font-size: .85rem;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
+    .result-meta strong { font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
 
     .result-stats {
       display: flex;
@@ -1058,7 +1099,7 @@
   <main class="wrap">
     <header class="hero">
       <div class="hero-brand">
-        <div class="logo" aria-hidden="true">
+        <div class="logo" id="brandLogo" aria-hidden="true">
           <svg viewBox="0 0 48 48">
             <polygon points="24,4 40,14 36,37 24,44 12,37 8,14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
             <path d="M16 24v-4M20 29v-14M24 33v-22M28 28v-12M32 26v-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -1066,12 +1107,61 @@
         </div>
         <div>
           <h1>ضَغْط الصوت</h1>
-          <p>ضغط الملفات الصوتية محليًا داخل المتصفح — بنكهة أوبسيديان</p>
+          <p id="heroSub">ضغط الملفات الصوتية محليًا داخل المتصفح — بنكهة أوبسيديان</p>
         </div>
       </div>
       <button type="button" class="install-btn" id="installBtn" hidden>تثبيت التطبيق</button>
     </header>
 
+    <!-- بطاقة الإعدادات السحابية (مخفية تمامًا حتى فتح الوضع الهجين السري) -->
+    <details class="card settings" id="cloudSettings" hidden>
+      <summary>
+        <span class="summary-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+          </svg>
+          إعدادات السحابة (GitHub Actions)
+        </span>
+        <span class="summary-meta mono" id="cloudSummary">غير متصل</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </summary>
+
+      <div class="settings-body">
+        <div class="repo-pill-row">
+          <span>المستودع الجاهز: <strong class="mono" id="repoDisplay">ALWAQAD-afk/sawt-pwa</strong></span>
+          <button type="button" class="link-btn" id="editRepoBtn">تغيير</button>
+        </div>
+
+        <label class="field" id="repoField" hidden>
+          <span>المستودع (username/repo)</span>
+          <input id="cloudRepo" type="text" dir="ltr" placeholder="ALWAQAD-afk/sawt-pwa" autocomplete="off" spellcheck="false" inputmode="url">
+        </label>
+
+        <label class="field">
+          <span>GitHub PAT Token</span>
+          <div class="token-row">
+            <input id="cloudToken" type="password" dir="ltr" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+            <button type="button" class="btn ghost" id="toggleToken">إظهار</button>
+          </div>
+        </label>
+
+        <div class="row-between">
+          <p class="hint">يُحفظ في هذا المتصفح فقط (localStorage). الصلاحيات المطلوبة: Contents و Actions (قراءة وكتابة).</p>
+          <div class="settings-actions">
+            <button type="button" class="btn ghost small" id="testCloudBtn">اختبار الاتصال</button>
+            <button type="button" class="btn primary small" id="saveCloudBtn">حفظ</button>
+          </div>
+        </div>
+        <div class="row-between" style="margin-top: 10px;">
+          <p class="saved" id="cloudMsg" role="status" style="margin: 0;"></p>
+          <button type="button" class="link-btn" id="lockHybridBtn">إخفاء الوضع السحابي</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- بطاقة إعدادات الصوت المتقدمة -->
     <details class="card settings" id="settings">
       <summary>
         <span class="summary-title">
@@ -1118,7 +1208,7 @@
           <label class="toggle-row">
             <span class="toggle-copy">
               <strong>تطبيع مستوى الصوت (Normalize)</strong>
-              <small>رفع الصوت المنخفض لمستوى متوازن (-1 dBFS) دون تشويش</small>
+              <small>رفع الصوت المنخفض لمستوى متوازن دون تشويش</small>
             </span>
             <span class="switch">
               <input type="checkbox" id="optNormalize">
@@ -1160,26 +1250,45 @@
     <section class="card">
       <h2>
         <span>الملفات وخيارات الضغط</span>
-        <span class="badge-pill">محلي 100%</span>
+        <span class="badge-pill" id="engineBadge">محلي 100%</span>
       </h2>
 
-      <div class="mode-tabs" role="tablist" aria-label="طريقة الضغط">
-        <button type="button" class="mode-tab" id="tabQuality" role="tab" aria-selected="true" aria-controls="panelQuality">جودة ومعدل بت مخصص</button>
-        <button type="button" class="mode-tab" id="tabTarget" role="tab" aria-selected="false" aria-controls="panelTarget">حجم مستهدف (MB)</button>
+      <!-- مبدّل المحرك السري (يظهر فقط بعد فتح الوضع الهجين) -->
+      <div class="mode-tabs" id="engineTabs" role="tablist" aria-label="محرك المعالجة" hidden>
+        <button type="button" class="mode-tab" id="engLocal" role="tab" aria-selected="true">محلي (المتصفح)</button>
+        <button type="button" class="mode-tab cloud-active" id="engCloud" role="tab" aria-selected="false">سحابي (GitHub Actions)</button>
       </div>
 
-      <label class="drop" id="drop" for="fileInput" role="button" tabindex="0">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M9 18V5l12-2v13"/>
-          <circle cx="6" cy="18" r="3"/>
-          <circle cx="18" cy="16" r="3"/>
-        </svg>
-        <span class="drop-title" id="dropTitle">اختر ملفات صوتية أو اسحبها هنا</span>
-        <span class="drop-sub" id="dropSub">MP3 · WAV · M4A · AAC · OGG · FLAC · OPUS (يدعم ملفًا واحدًا أو عدة ملفات)</span>
-        <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.webm,.opus" multiple hidden>
-      </label>
+      <!-- تبويبا مصدر الملف في الوضع السحابي فقط -->
+      <div class="mode-tabs" id="sourceTabs" role="tablist" aria-label="مصدر الملف" hidden>
+        <button type="button" class="mode-tab" id="srcFile" role="tab" aria-selected="true">رفع ملف من الجهاز</button>
+        <button type="button" class="mode-tab" id="srcUrl" role="tab" aria-selected="false">ضغط عبر رابط</button>
+      </div>
 
-      <div class="queue" id="queueList" hidden></div>
+      <div id="panelFile">
+        <label class="drop" id="drop" for="fileInput" role="button" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span class="drop-title" id="dropTitle">اختر ملفات صوتية أو اسحبها هنا</span>
+          <span class="drop-sub" id="dropSub">MP3 · WAV · M4A · AAC · OGG · FLAC · OPUS (يدعم ملفًا واحدًا أو عدة ملفات)</span>
+          <input id="fileInput" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.webm,.opus" multiple hidden>
+        </label>
+        <p class="chunk-hint" id="chunkHint" hidden></p>
+        <div class="queue" id="queueList" hidden></div>
+      </div>
+
+      <div id="panelUrl" hidden>
+        <label class="field no-top">
+          <span>رابط الملف الصوتي أو الفيديو</span>
+          <input id="sourceUrl" type="url" dir="ltr" placeholder="https://drive.google.com/file/d/... أو رابط مباشر" autocomplete="off" spellcheck="false" inputmode="url">
+        </label>
+        <div class="url-note">
+          <strong>الروابط المدعومة:</strong> روابط مباشرة، <strong>Google Drive</strong> (مشاركة عامة)، <strong>Archive.org</strong>، و<strong>Dropbox</strong>. يُنزَّل الملف ويُضغط مباشرة على خوادم GitHub دون استهلاك باقة الرفع، ويمكنك إغلاق التطبيق والعودة لاحقًا.
+        </div>
+      </div>
 
       <div class="wave-panel" id="wavePanel" hidden>
         <div class="wave-head">
@@ -1201,6 +1310,11 @@
             <div class="ratio-fill" id="estFill"></div>
           </div>
         </div>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="طريقة الضغط" style="margin-top: 14px;">
+        <button type="button" class="mode-tab" id="tabQuality" role="tab" aria-selected="true" aria-controls="panelQuality">جودة ومعدل بت مخصص</button>
+        <button type="button" class="mode-tab" id="tabTarget" role="tab" aria-selected="false" aria-controls="panelTarget">حجم مستهدف (MB)</button>
       </div>
 
       <div id="panelQuality" role="tabpanel" aria-labelledby="tabQuality">
@@ -1231,6 +1345,8 @@
           <span>صيغة المخرجات</span>
           <select id="format">
             <option value="mp3" selected>MP3 — الأكثر توافقًا وأعلى ضغط</option>
+            <option value="opus" class="cloud-only" hidden>OPUS — أصغر حجم مع وضوح فائق (سحابي)</option>
+            <option value="m4a" class="cloud-only" hidden>M4A (AAC) — مثالي للآيفون وواتساب (سحابي)</option>
             <option value="wav16">WAV (16-bit PCM) — غير مضغوط مع خفض التردد</option>
             <option value="wav8">WAV (8-bit PCM) — سريع وخفيف للصوتيات</option>
           </select>
@@ -1275,10 +1391,10 @@
 
       <div class="status" role="status" aria-live="polite">
         <ol class="steps" id="steps" aria-hidden="true">
-          <li>قراءة الملف</li>
-          <li>المعالجة الصوتية</li>
-          <li>الترميز والضغط</li>
-          <li>جاهز للتنزيل</li>
+          <li id="step1">قراءة الملف</li>
+          <li id="step2">المعالجة الصوتية</li>
+          <li id="step3">الترميز والضغط</li>
+          <li id="step4">جاهز للتنزيل</li>
         </ol>
         <div class="progress-bar" aria-hidden="true">
           <div class="progress-fill" id="progressFill"></div>
@@ -1295,7 +1411,7 @@
       </div>
     </section>
 
-    <footer>
+    <footer id="footerNote">
       تُعالَج وتُضغط جميع الملفات محليًا داخل متصفحك عبر Web Audio API و LAME MP3.<br>
       لا يُرفع أي ملف إلى أي خادم — يعمل التطبيق حتى دون اتصال بالإنترنت.
     </footer>
@@ -1306,8 +1422,22 @@
       "use strict";
 
       const $ = (s) => document.querySelector(s);
+      const API = "https://api.github.com";
+      const DEFAULT_REPO = "ALWAQAD-afk/sawt-pwa";
+      const WORKFLOW_FILE = "compress.yml";
       const BITRATES = [32, 48, 64, 96, 128, 160, 192, 256, 320];
+      const CHUNK_SIZE = 20 * 1024 * 1024;
+      const MAX_CLOUD_BYTES = 200 * 1024 * 1024;
+      const POLL_MS = 5000;
+      const MAX_POLL_MS = 25000;
+      const MAX_WAIT_MS = 25 * 60 * 1000;
+      const RETRYABLE = new Set([408, 429, 500, 502, 503, 504]);
+
       const LS_PREFS = "sawt.obsidian.prefs.v1";
+      const LS_HYBRID = "sawt.obsidian.hybrid";
+      const LS_REPO = "sawt.obsidian.repo";
+      const LS_TOKEN = "sawt.obsidian.token";
+      const LS_JOB = "sawt.obsidian.activeJob";
 
       const PRESETS = {
         lecture:  { bitrate: 32,  sampleRate: 16000, channels: 1, format: "mp3" },
@@ -1318,7 +1448,21 @@
       };
 
       const els = {
+        brandLogo: $("#brandLogo"),
+        heroSub: $("#heroSub"),
         installBtn: $("#installBtn"),
+        cloudSettings: $("#cloudSettings"),
+        cloudSummary: $("#cloudSummary"),
+        repoDisplay: $("#repoDisplay"),
+        editRepoBtn: $("#editRepoBtn"),
+        repoField: $("#repoField"),
+        cloudRepo: $("#cloudRepo"),
+        cloudToken: $("#cloudToken"),
+        toggleToken: $("#toggleToken"),
+        testCloudBtn: $("#testCloudBtn"),
+        saveCloudBtn: $("#saveCloudBtn"),
+        cloudMsg: $("#cloudMsg"),
+        lockHybridBtn: $("#lockHybridBtn"),
         advSummary: $("#advSummary"),
         sampleRate: $("#sampleRate"),
         channels: $("#channels"),
@@ -1327,13 +1471,20 @@
         optTrim: $("#optTrim"),
         resetSettings: $("#resetSettings"),
         savedMsg: $("#savedMsg"),
-        tabQuality: $("#tabQuality"),
-        tabTarget: $("#tabTarget"),
-        panelQuality: $("#panelQuality"),
-        panelTarget: $("#panelTarget"),
+        engineBadge: $("#engineBadge"),
+        engineTabs: $("#engineTabs"),
+        engLocal: $("#engLocal"),
+        engCloud: $("#engCloud"),
+        sourceTabs: $("#sourceTabs"),
+        srcFile: $("#srcFile"),
+        srcUrl: $("#srcUrl"),
+        panelFile: $("#panelFile"),
+        panelUrl: $("#panelUrl"),
+        sourceUrl: $("#sourceUrl"),
         drop: $("#drop"),
         dropTitle: $("#dropTitle"),
         dropSub: $("#dropSub"),
+        chunkHint: $("#chunkHint"),
         fileInput: $("#fileInput"),
         queueList: $("#queueList"),
         wavePanel: $("#wavePanel"),
@@ -1344,6 +1495,10 @@
         estAfter: $("#estAfter"),
         estBadge: $("#estBadge"),
         estFill: $("#estFill"),
+        tabQuality: $("#tabQuality"),
+        tabTarget: $("#tabTarget"),
+        panelQuality: $("#panelQuality"),
+        panelTarget: $("#panelTarget"),
         presets: $("#presets"),
         format: $("#format"),
         bitrateField: $("#bitrateField"),
@@ -1357,25 +1512,67 @@
         spinner: $("#startBtn .spinner"),
         cancelBtn: $("#cancelBtn"),
         steps: $("#steps"),
+        step1: $("#step1"),
+        step2: $("#step2"),
+        step3: $("#step3"),
+        step4: $("#step4"),
         progressFill: $("#progressFill"),
         statusText: $("#statusText"),
         results: $("#results"),
         resultsTitle: $("#resultsTitle"),
         resultsList: $("#resultsList"),
         downloadAllBtn: $("#downloadAllBtn"),
+        footerNote: $("#footerNote"),
       };
 
-      let mode = "quality";
+      let hybridUnlocked = false;
+      let engine = "local";     // "local" | "cloud"
+      let cloudSource = "file"; // "file" | "url"
+      let mode = "quality";     // "quality" | "target"
       let activePreset = "whatsapp";
-      let items = [];       // { id, file, duration, sampleRate, channels, peaks, url }
+      let items = [];
       let activeIndex = 0;
-      let outputs = [];     // { name, blob, url, origUrl, origSize, newSize, ext, bitrate, sampleRate, channels }
+      let outputs = [];
       let busy = false;
       let cancelled = false;
       let activeWorker = null;
+      let wakeLock = null;
+      let wakeResolve = null;
       let audioCtx = null;
       let savedTimer = null;
+      let cloudMsgTimer = null;
       let deferredInstall = null;
+      let tapCount = 0;
+      let tapTimer = null;
+
+      function detectDefaultRepo() {
+        try {
+          const host = location.hostname || "";
+          if (host.endsWith(".github.io")) {
+            const owner = host.slice(0, -".github.io".length);
+            const seg = (location.pathname || "").split("/").filter(Boolean)[0];
+            if (owner && seg) {
+              if (owner.toLowerCase() === "alwaqad-afk" && seg.toLowerCase() === "sawt-pwa") {
+                return DEFAULT_REPO;
+              }
+              return `${owner}/${seg}`;
+            }
+          }
+        } catch { /* تجاهل */ }
+        return DEFAULT_REPO;
+      }
+
+      function storageGet(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } }
+      function storageSet(k, v) { try { localStorage.setItem(k, v); } catch { /* تجاهل */ } }
+      function storageRemove(k) { try { localStorage.removeItem(k); } catch { /* تجاهل */ } }
+
+      function getRepo() {
+        return (els.cloudRepo.value.trim() || storageGet(LS_REPO) || detectDefaultRepo()).replace(/^\/+|\/+$/g, "");
+      }
+
+      function getToken() {
+        return (els.cloudToken.value.trim() || storageGet(LS_TOKEN)).trim();
+      }
 
       function getAudioContext() {
         if (!audioCtx) {
@@ -1383,6 +1580,36 @@
           audioCtx = new Ctx();
         }
         return audioCtx;
+      }
+
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+      function waitOrWake(ms) {
+        return new Promise((resolve) => {
+          const timer = setTimeout(() => { wakeResolve = null; resolve(false); }, ms);
+          wakeResolve = () => { clearTimeout(timer); wakeResolve = null; resolve(true); };
+        });
+      }
+
+      function triggerWake() {
+        if (wakeResolve) wakeResolve();
+      }
+
+      async function acquireWakeLock() {
+        try {
+          if ("wakeLock" in navigator) {
+            wakeLock = await navigator.wakeLock.request("screen");
+          }
+        } catch { /* غير مدعوم أو مرفوض */ }
+      }
+
+      async function releaseWakeLock() {
+        try {
+          if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+          }
+        } catch { /* تجاهل */ }
       }
 
       function formatSize(bytes) {
@@ -1410,29 +1637,141 @@
         savedTimer = setTimeout(() => els.savedMsg.classList.remove("show"), 2600);
       }
 
+      function showCloudMsg(msg, kind, persist) {
+        els.cloudMsg.textContent = msg;
+        els.cloudMsg.className = "saved show" + (kind ? " " + kind : "");
+        clearTimeout(cloudMsgTimer);
+        if (!persist) {
+          cloudMsgTimer = setTimeout(() => els.cloudMsg.classList.remove("show"), 3200);
+        }
+      }
+
+      function updateCloudSummary() {
+        const repo = getRepo();
+        els.repoDisplay.textContent = repo;
+        els.cloudSummary.textContent = getToken() ? "جاهز · " + repo.split("/")[1] : "بحاجة لتوكن";
+      }
+
+      function applyHybridVisibility() {
+        els.cloudSettings.hidden = !hybridUnlocked;
+        els.engineTabs.hidden = !hybridUnlocked;
+        if (!hybridUnlocked && engine === "cloud") {
+          setEngine("local");
+        }
+        updateCloudSummary();
+      }
+
+      function setEngine(next) {
+        if (busy) return;
+        engine = next === "cloud" && hybridUnlocked ? "cloud" : "local";
+        const isCloud = engine === "cloud";
+
+        els.engLocal.setAttribute("aria-selected", String(!isCloud));
+        els.engCloud.setAttribute("aria-selected", String(isCloud));
+        els.sourceTabs.hidden = !isCloud;
+
+        els.engineBadge.textContent = isCloud ? "سحابي · FFmpeg" : "محلي 100%";
+        els.engineBadge.className = "badge-pill" + (isCloud ? " cloud" : "");
+
+        document.querySelectorAll(".cloud-only").forEach((opt) => {
+          opt.hidden = !isCloud;
+        });
+        if (!isCloud && (els.format.value === "opus" || els.format.value === "m4a")) {
+          els.format.value = "mp3";
+        }
+
+        if (!isCloud) {
+          setCloudSource("file");
+        }
+
+        updateStepLabels();
+        updateStartButtonState();
+        updateChunkHint();
+        updateEstimates();
+
+        els.footerNote.innerHTML = isCloud
+          ? "الوضع السحابي: يُضغط الملف عبر FFmpeg في GitHub Actions وتُحذف الملفات المؤقتة تلقائيًا.<br>يمكنك إغلاق التطبيق بعد بدء التشغيل والعودة لاحقًا لاستلام النتيجة."
+          : "تُعالَج وتُضغط جميع الملفات محليًا داخل متصفحك عبر Web Audio API و LAME MP3.<br>لا يُرفع أي ملف إلى أي خادم — يعمل التطبيق حتى دون اتصال بالإنترنت.";
+      }
+
+      function setCloudSource(next) {
+        if (busy) return;
+        cloudSource = next === "url" ? "url" : "file";
+        const isUrl = cloudSource === "url" && engine === "cloud";
+        els.srcFile.setAttribute("aria-selected", String(!isUrl));
+        els.srcUrl.setAttribute("aria-selected", String(isUrl));
+        els.panelFile.hidden = isUrl;
+        els.panelUrl.hidden = !isUrl;
+        if (isUrl) els.wavePanel.hidden = true;
+        updateStepLabels();
+        updateStartButtonState();
+        updateEstimates();
+      }
+
+      function updateStepLabels() {
+        if (engine === "cloud") {
+          els.step1.textContent = "تجهيز الطلب";
+          els.step2.textContent = cloudSource === "url" ? "إرسال الرابط" : "رفع الملف";
+          els.step3.textContent = "ضغط FFmpeg";
+          els.step4.textContent = "استلام النتيجة";
+        } else {
+          els.step1.textContent = "قراءة الملف";
+          els.step2.textContent = "المعالجة الصوتية";
+          els.step3.textContent = "الترميز والضغط";
+          els.step4.textContent = "جاهز للتنزيل";
+        }
+      }
+
+      function updateChunkHint() {
+        if (engine !== "cloud" || cloudSource !== "file" || !items.length) {
+          els.chunkHint.hidden = true;
+          return;
+        }
+        const f = items[Math.min(activeIndex, items.length - 1)].file;
+        if (f.size > CHUNK_SIZE) {
+          const parts = Math.ceil(f.size / CHUNK_SIZE);
+          els.chunkHint.textContent = `ملف كبير (${formatSize(f.size)}): سيُقسَّم تلقائيًا إلى ${parts} أجزاء أثناء الرفع وتُحذف تلقائيًا بعد الضغط.`;
+          els.chunkHint.hidden = false;
+        } else {
+          els.chunkHint.hidden = true;
+        }
+      }
+
+      function updateStartButtonState() {
+        if (busy) return;
+        const canRun = engine === "cloud" && cloudSource === "url"
+          ? /^https?:\/\/.+/i.test(els.sourceUrl.value.trim())
+          : items.length > 0;
+        els.startBtn.disabled = !canRun;
+        if (engine === "cloud") {
+          els.startLabel.textContent = "بدء الضغط السحابي";
+        } else {
+          els.startLabel.textContent = items.length > 1 ? `بدء ضغط ${items.length} ملفات` : "بدء الضغط";
+        }
+      }
+
       function savePrefs() {
-        try {
-          localStorage.setItem(LS_PREFS, JSON.stringify({
-            sampleRate: els.sampleRate.value,
-            channels: els.channels.value,
-            normalize: els.optNormalize.checked,
-            highpass: els.optHighpass.checked,
-            trim: els.optTrim.checked,
-          }));
-        } catch { /* تجاهل */ }
+        storageSet(LS_PREFS, JSON.stringify({
+          sampleRate: els.sampleRate.value,
+          channels: els.channels.value,
+          normalize: els.optNormalize.checked,
+          highpass: els.optHighpass.checked,
+          trim: els.optTrim.checked,
+        }));
         updateAdvSummary();
       }
 
       function loadPrefs() {
         try {
-          const raw = localStorage.getItem(LS_PREFS);
-          if (!raw) return;
-          const p = JSON.parse(raw);
-          if (p.sampleRate) els.sampleRate.value = p.sampleRate;
-          if (p.channels) els.channels.value = p.channels;
-          els.optNormalize.checked = Boolean(p.normalize);
-          els.optHighpass.checked = Boolean(p.highpass);
-          els.optTrim.checked = Boolean(p.trim);
+          const raw = storageGet(LS_PREFS);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p.sampleRate) els.sampleRate.value = p.sampleRate;
+            if (p.channels) els.channels.value = p.channels;
+            els.optNormalize.checked = Boolean(p.normalize);
+            els.optHighpass.checked = Boolean(p.highpass);
+            els.optTrim.checked = Boolean(p.trim);
+          }
         } catch { /* تجاهل */ }
         updateAdvSummary();
       }
@@ -1487,58 +1826,65 @@
 
       function setBusy(state) {
         busy = state;
-        els.startBtn.disabled = state || items.length === 0;
-        els.startLabel.textContent = state ? "جارٍ الضغط..." : (items.length > 1 ? `بدء ضغط ${items.length} ملفات` : "بدء الضغط");
         els.spinner.hidden = !state;
         els.cancelBtn.hidden = !state;
+        els.cancelBtn.textContent = engine === "cloud" ? "إيقاف المتابعة" : "إلغاء العملية";
         els.fileInput.disabled = state;
+        els.sourceUrl.disabled = state;
         els.tabQuality.disabled = state;
         els.tabTarget.disabled = state;
+        els.engLocal.disabled = state;
+        els.engCloud.disabled = state;
+        els.srcFile.disabled = state;
+        els.srcUrl.disabled = state;
         els.format.disabled = state;
         els.bitrateSlider.disabled = state;
         els.targetMb.disabled = state;
+        if (state) {
+          els.startBtn.disabled = true;
+          els.startLabel.textContent = engine === "cloud" ? "جارٍ العمل سحابيًا..." : "جارٍ الضغط...";
+        } else {
+          updateStartButtonState();
+        }
       }
 
       function resolvePlanForItem(item) {
         const presetCfg = PRESETS[activePreset] || PRESETS.whatsapp;
         const userSr = els.sampleRate.value === "auto" ? null : Number(els.sampleRate.value);
         const userCh = els.channels.value === "auto" ? null : Number(els.channels.value);
+        const fmt = els.format.value;
 
         if (mode === "target") {
           const targetMb = Math.max(0.2, Number(els.targetMb.value) || 5);
-          const targetBytes = targetMb * 1024 * 1024 * 0.96; // 4% safety margin for headers
-          const duration = Math.max(1, item.duration || 60);
+          const targetBytes = targetMb * 1024 * 1024 * 0.96;
+          const duration = Math.max(1, (item && item.duration) || 60);
           const rawKbps = Math.floor((targetBytes * 8) / (duration * 1000));
-
-          // Snap to nearest valid standard bitrate <= rawKbps
           let chosenBr = BITRATES[0];
           for (const br of BITRATES) {
             if (br <= rawKbps) chosenBr = br;
           }
-
-          let autoCh = chosenBr <= 64 ? 1 : Math.min(item.channels || 2, 2);
+          let autoCh = chosenBr <= 64 ? 1 : Math.min((item && item.channels) || 2, 2);
           let autoSr = chosenBr <= 32 ? 16000 : chosenBr <= 64 ? 22050 : chosenBr <= 96 ? 32000 : 44100;
-          if (item.sampleRate && autoSr > item.sampleRate) autoSr = item.sampleRate;
+          if (item && item.sampleRate && autoSr > item.sampleRate) autoSr = item.sampleRate;
 
           return {
-            format: "mp3",
+            format: engine === "cloud" && (fmt === "opus" || fmt === "m4a") ? fmt : "mp3",
             bitrate: chosenBr,
             sampleRate: userSr || autoSr,
             channels: userCh || autoCh,
+            targetMb,
             tooSmall: rawKbps < 32,
           };
         }
 
-        const format = els.format.value;
         const bitrate = BITRATES[Number(els.bitrateSlider.value)] || 64;
         const defaultSr = activePreset ? presetCfg.sampleRate : (bitrate <= 48 ? 22050 : 44100);
-        const defaultCh = activePreset ? presetCfg.channels : (bitrate <= 64 ? 1 : Math.min(item.channels || 2, 2));
-
+        const defaultCh = activePreset ? presetCfg.channels : (bitrate <= 64 ? 1 : Math.min((item && item.channels) || 2, 2));
         let sr = userSr || defaultSr;
-        if (item.sampleRate && !userSr && sr > item.sampleRate) sr = item.sampleRate;
+        if (item && item.sampleRate && !userSr && sr > item.sampleRate) sr = item.sampleRate;
         const ch = userCh || defaultCh;
 
-        return { format, bitrate, sampleRate: sr, channels: ch, tooSmall: false };
+        return { format: fmt, bitrate, sampleRate: sr, channels: ch, targetMb: 0, tooSmall: false };
       }
 
       function estimateBytes(item, plan) {
@@ -1561,7 +1907,6 @@
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, w, h);
 
-        // Subtle center obsidian hairline
         ctx.fillStyle = "rgba(157, 116, 247, 0.14)";
         ctx.fillRect(0, h / 2 - 0.5, w, 1);
 
@@ -1588,12 +1933,17 @@
       }
 
       function updateEstimates() {
-        const isMp3 = els.format.value === "mp3";
-        els.bitrateField.hidden = !isMp3;
+        const isLossy = els.format.value !== "wav16" && els.format.value !== "wav8";
+        els.bitrateField.hidden = !isLossy;
 
-        if (!items.length) {
+        if (!items.length || (engine === "cloud" && cloudSource === "url")) {
           els.wavePanel.hidden = true;
-          els.targetSummary.textContent = "اختر ملفًا صوتيًا ليُحسب تلقائيًا أفضل معدل بت وتردد يناسب الحجم المطلوب.";
+          if (engine === "cloud" && cloudSource === "url") {
+            const mb = Math.max(0.2, Number(els.targetMb.value) || 5);
+            els.targetSummary.innerHTML = `سيحسب <strong>FFmpeg</strong> مدة الرابط تلقائيًا ويضغطه ليصبح أصغر من <strong class="mono">${mb} MB</strong>.`;
+          } else {
+            els.targetSummary.textContent = "اختر ملفًا صوتيًا ليُحسب تلقائيًا أفضل معدل بت وتردد يناسب الحجم المطلوب.";
+          }
           return;
         }
 
@@ -1601,37 +1951,36 @@
         const plan = resolvePlanForItem(item);
         const est = estimateBytes(item, plan);
         const orig = item.file.size;
-        const deltaPct = orig > 0 ? Math.round((1 - est / orig) * 100) : 0;
+        const deltaPct = orig > 0 && est > 0 ? Math.round((1 - est / orig) * 100) : 0;
 
-        els.wavePanel.hidden = false;
-        els.waveFileName.textContent = item.file.name;
-        els.waveMeta.textContent = `${formatDuration(item.duration)} · ${(item.sampleRate / 1000).toFixed(1)}kHz · ${item.channels === 1 ? "Mono" : "Stereo"}`;
-        els.estBefore.textContent = formatSize(orig);
-        els.estAfter.textContent = "~" + formatSize(est);
+        els.wavePanel.hidden = !item.peaks;
+        if (item.peaks) {
+          els.waveFileName.textContent = item.file.name;
+          els.waveMeta.textContent = `${formatDuration(item.duration)} · ${(item.sampleRate / 1000).toFixed(1)}kHz · ${item.channels === 1 ? "Mono" : "Stereo"}`;
+          els.estBefore.textContent = formatSize(orig);
+          els.estAfter.textContent = "~" + formatSize(est);
 
-        if (deltaPct > 0) {
-          els.estBadge.textContent = `-${deltaPct}% توفير`;
-          els.estBadge.className = "saving-tag mono";
-        } else {
-          els.estBadge.textContent = `+${Math.abs(deltaPct)}%`;
-          els.estBadge.className = "saving-tag neutral mono";
+          if (deltaPct > 0) {
+            els.estBadge.textContent = `-${deltaPct}% توفير`;
+            els.estBadge.className = "saving-tag mono";
+          } else {
+            els.estBadge.textContent = `+${Math.abs(deltaPct)}%`;
+            els.estBadge.className = "saving-tag neutral mono";
+          }
+
+          const ratio = orig > 0 ? Math.min(100, Math.max(6, Math.round((est / orig) * 100))) : 50;
+          els.estFill.style.width = ratio + "%";
+          drawWaveform(item.peaks);
         }
-
-        const ratio = orig > 0 ? Math.min(100, Math.max(6, Math.round((est / orig) * 100))) : 50;
-        els.estFill.style.width = ratio + "%";
 
         if (mode === "target") {
           const chLabel = plan.channels === 1 ? "أحادي (Mono)" : "ستيريو";
-          const note = plan.tooSmall
-            ? " تنبيه: الحجم المطلوب صغير جدًا مقارنة بالمدة، سيُستخدم الحد الأدنى 32 kbps."
-            : "";
+          const note = plan.tooSmall ? " تنبيه: الحجم المطلوب صغير جدًا مقارنة بالمدة." : "";
           els.targetSummary.innerHTML =
-            `سيُضغط الملف تلقائيًا بصيغة <strong>MP3</strong> بمعدل <strong class="mono">${plan.bitrate} kbps</strong> · ` +
+            `سيُضغط الملف بصيغة <strong class="mono">${plan.format.toUpperCase()}</strong> بمعدل <strong class="mono">${plan.bitrate} kbps</strong> · ` +
             `<strong class="mono">${(plan.sampleRate / 1000).toFixed(1)} kHz</strong> · <strong>${chLabel}</strong> ` +
-            `ليصبح تقريبًا <strong class="mono">${formatSize(est)}</strong>.${note}`;
+            (est > 0 ? `ليصبح تقريبًا <strong class="mono">${formatSize(est)}</strong>.` : "") + note;
         }
-
-        drawWaveform(item.peaks);
       }
 
       function renderQueue() {
@@ -1642,8 +1991,8 @@
         if (items.length === 0) {
           els.dropTitle.textContent = "اختر ملفات صوتية أو اسحبها هنا";
           els.dropSub.textContent = "MP3 · WAV · M4A · AAC · OGG · FLAC · OPUS (يدعم ملفًا واحدًا أو عدة ملفات)";
-          els.startBtn.disabled = true;
-          els.startLabel.textContent = "بدء الضغط";
+          updateChunkHint();
+          updateStartButtonState();
           updateEstimates();
           return;
         }
@@ -1665,7 +2014,9 @@
             <button type="button" class="queue-remove" aria-label="إزالة الملف">×</button>
           `;
           row.querySelector("strong").textContent = item.file.name;
-          row.querySelector("small").textContent = `${formatSize(item.file.size)} · ${formatDuration(item.duration)}`;
+          row.querySelector("small").textContent = item.duration
+            ? `${formatSize(item.file.size)} · ${formatDuration(item.duration)}`
+            : `${formatSize(item.file.size)} · جاهز للرفع السحابي`;
           row.addEventListener("click", (e) => {
             if (e.target.closest(".queue-remove")) return;
             activeIndex = idx;
@@ -1681,7 +2032,8 @@
           els.queueList.appendChild(row);
         });
 
-        setBusy(false);
+        updateChunkHint();
+        updateStartButtonState();
         updateEstimates();
       }
 
@@ -1709,7 +2061,9 @@
       async function addFiles(fileList) {
         if (!fileList || !fileList.length || busy) return;
         const files = [...fileList].filter((f) =>
-          f.type.startsWith("audio/") || /\.(mp3|wav|m4a|aac|ogg|flac|webm|opus|aiff?)$/i.test(f.name)
+          f.type.startsWith("audio/") ||
+          f.type.startsWith("video/") ||
+          /\.(mp3|wav|m4a|aac|ogg|flac|webm|opus|aiff?|mp4|mkv)$/i.test(f.name)
         );
         if (!files.length) {
           setStatus("الملف المختار ليس ملفًا صوتيًا مدعومًا.", "error");
@@ -1720,6 +2074,19 @@
         const ctx = getAudioContext();
 
         for (const file of files) {
+          // Skip heavy client decode for very large files in cloud mode
+          if (engine === "cloud" && file.size > 40 * 1024 * 1024) {
+            items.push({
+              id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+              file,
+              duration: 0,
+              sampleRate: 44100,
+              channels: 2,
+              peaks: null,
+              url: URL.createObjectURL(file),
+            });
+            continue;
+          }
           try {
             const arr = await file.arrayBuffer();
             const decoded = await ctx.decodeAudioData(arr.slice(0));
@@ -1732,8 +2099,20 @@
               peaks: extractPeaks(decoded, 88),
               url: URL.createObjectURL(file),
             });
-          } catch (err) {
-            setStatus(`تعذّرت قراءة "${file.name}". تأكد أن الملف سليم ومدعوم من المتصفح.`, "error");
+          } catch {
+            if (engine === "cloud") {
+              items.push({
+                id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+                file,
+                duration: 0,
+                sampleRate: 44100,
+                channels: 2,
+                peaks: null,
+                url: URL.createObjectURL(file),
+              });
+            } else {
+              setStatus(`تعذّرت قراءة "${file.name}" محليًا. تأكد أن الصيغة مدعومة من المتصفح.`, "error");
+            }
           }
         }
 
@@ -1746,12 +2125,12 @@
         }
       }
 
+      // ---------- المعالجة المحلية (Web Audio + Worker + WakeLock) ----------
+
       async function preprocessAudio(decoded, targetSampleRate, targetChannels, highpass) {
-        const duration = decoded.duration;
-        const frameCount = Math.max(1, Math.ceil(duration * targetSampleRate));
+        const frameCount = Math.max(1, Math.ceil(decoded.duration * targetSampleRate));
         const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
         const offline = new OfflineCtx(targetChannels, frameCount, targetSampleRate);
-
         const src = offline.createBufferSource();
         src.buffer = decoded;
 
@@ -1787,17 +2166,9 @@
           worker.onmessage = (e) => {
             const msg = e.data;
             if (!msg || msg.jobId !== jobId) return;
-            if (msg.type === "progress") {
-              onProgress(msg.percent);
-            } else if (msg.type === "done") {
-              activeWorker = null;
-              worker.terminate();
-              resolve(msg);
-            } else if (msg.type === "error") {
-              activeWorker = null;
-              worker.terminate();
-              reject(new Error(msg.message || "فشل الترميز"));
-            }
+            if (msg.type === "progress") onProgress(msg.percent);
+            else if (msg.type === "done") { activeWorker = null; worker.terminate(); resolve(msg); }
+            else if (msg.type === "error") { activeWorker = null; worker.terminate(); reject(new Error(msg.message || "فشل الترميز")); }
           };
 
           worker.onerror = (err) => {
@@ -1821,8 +2192,433 @@
         });
       }
 
+      async function runLocalCompression() {
+        cancelled = false;
+        clearResults();
+        setBusy(true);
+        setProgress(0);
+        await acquireWakeLock();
+
+        const ctx = getAudioContext();
+        const total = items.length;
+
+        try {
+          for (let i = 0; i < total; i++) {
+            if (cancelled) break;
+            const item = items[i];
+            const plan = resolvePlanForItem(item);
+            const prefix = total > 1 ? `[${i + 1}/${total}] ` : "";
+
+            setStep(1);
+            setStatus(`${prefix}قراءة وفك ترميز "${item.file.name}"...`, "");
+            setProgress(Math.round((i / total) * 100));
+
+            const rawBuf = await item.file.arrayBuffer();
+            if (cancelled) break;
+            const decoded = await ctx.decodeAudioData(rawBuf.slice(0));
+
+            setStep(2);
+            setStatus(`${prefix}إعادة التشكيل والمعالجة الصوتية (${(plan.sampleRate / 1000).toFixed(1)} kHz)...`, "");
+            const rendered = await preprocessAudio(decoded, plan.sampleRate, plan.channels, els.optHighpass.checked);
+            if (cancelled) break;
+
+            setStep(3);
+            setStatus(`${prefix}جارٍ الضغط والترميز (${plan.format.toUpperCase()})...`, "");
+
+            const encoded = await encodeInWorker(rendered, plan, (pct) => {
+              setProgress(Math.round(((i + pct / 100) / total) * 100));
+              setStatus(`${prefix}جارٍ الترميز... ${pct}%`, "");
+            });
+
+            if (cancelled) break;
+
+            const blob = new Blob([encoded.buffer], { type: encoded.mime });
+            const baseName = item.file.name.replace(/\.[^.]+$/, "");
+            const outName = `${baseName}_compressed.${encoded.ext}`;
+
+            outputs.push({
+              name: outName,
+              url: URL.createObjectURL(blob),
+              origUrl: item.url,
+              origSize: item.file.size,
+              newSize: blob.size,
+              ext: encoded.ext,
+              bitrate: encoded.actualBitrate,
+              sampleRate: encoded.sampleRate,
+              channels: encoded.channels,
+            });
+          }
+
+          if (cancelled) {
+            resetSteps();
+            setProgress(0);
+            setStatus("تم إلغاء عملية الضغط.", "warn");
+          } else {
+            completeSteps();
+            setProgress(100);
+            renderResults();
+            const totalOrig = outputs.reduce((s, o) => s + o.origSize, 0);
+            const totalNew = outputs.reduce((s, o) => s + o.newSize, 0);
+            setStatus(`اكتمل الضغط بنجاح! تم توفير ${formatSize(Math.max(0, totalOrig - totalNew))} من المساحة.`, "ok");
+          }
+        } catch (err) {
+          if (!cancelled) {
+            setStatus("حدث خطأ أثناء الضغط: " + (err && err.message ? err.message : err), "error");
+          }
+        } finally {
+          await releaseWakeLock();
+          setBusy(false);
+        }
+      }
+
+      // ---------- المعالجة السحابية (GitHub Actions + FFmpeg + استئناف الجلسة) ----------
+
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const s = String(reader.result || "");
+            const idx = s.indexOf(",");
+            resolve(idx >= 0 ? s.slice(idx + 1) : s);
+          };
+          reader.onerror = () => reject(reader.error || new Error("تعذّرت قراءة الملف."));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const limit = timeoutMs || 30000;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), limit) : null;
+        try {
+          return await fetch(url, Object.assign({}, options || {}, ctrl ? { signal: ctrl.signal } : {}));
+        } catch (err) {
+          const e = new Error(err && err.name === "AbortError" ? "انتهت مهلة الاتصال بـ GitHub." : "انقطع الاتصال بالشبكة.");
+          e.isNetwork = true;
+          throw e;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function ghApi(path, opts) {
+        const o = opts || {};
+        const token = o.token || getToken();
+        const retries = typeof o.retries === "number" ? o.retries : 2;
+        const timeoutMs = o.timeoutMs || 30000;
+        let lastErr = null;
+
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          try {
+            const res = await fetchWithTimeout(API + path, {
+              method: o.method || "GET",
+              cache: "no-store",
+              headers: Object.assign({
+                Authorization: "Bearer " + token,
+                Accept: "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+              }, o.headers || {}),
+              body: o.body,
+            }, timeoutMs);
+
+            if (!res.ok) {
+              let detail = "";
+              try { const d = await res.json(); if (d && d.message) detail = " — " + d.message; } catch {}
+              const err = new Error("HTTP " + res.status + detail);
+              err.status = res.status;
+              if (RETRYABLE.has(res.status) && attempt < retries) {
+                await sleep(1200 * Math.pow(2, attempt));
+                continue;
+              }
+              throw err;
+            }
+            if (res.status === 204 || o.raw) return res;
+            return await res.json();
+          } catch (err) {
+            lastErr = err;
+            if (err && err.isNetwork && attempt < retries) {
+              await sleep(1500 * Math.pow(2, attempt));
+              continue;
+            }
+            throw err;
+          }
+        }
+        throw lastErr;
+      }
+
+      function encodeRepoPath(p) {
+        return p.split("/").map(encodeURIComponent).join("/");
+      }
+
+      function saveActiveJob(job) {
+        storageSet(LS_JOB, JSON.stringify(job));
+      }
+
+      function loadActiveJob() {
+        try {
+          const raw = storageGet(LS_JOB);
+          if (!raw) return null;
+          const j = JSON.parse(raw);
+          return j && j.jobId && j.repo ? j : null;
+        } catch { return null; }
+      }
+
+      function clearActiveJob() {
+        storageRemove(LS_JOB);
+      }
+
+      async function pollCloudJob(job) {
+        const startedAt = job.startedAt || Date.now();
+        let delay = POLL_MS;
+
+        setStep(3);
+        setProgress(55);
+
+        while (!cancelled) {
+          if (Date.now() - startedAt > MAX_WAIT_MS) {
+            clearActiveJob();
+            throw new Error("انتهت مهلة انتظار العملية السحابية.");
+          }
+
+          try {
+            const list = await ghApi(`/repos/${job.repo}/contents/${encodeRepoPath(`outputs/${job.jobId}`)}`, { retries: 1 });
+            if (Array.isArray(list)) {
+              const audioFile = list.find((f) => f.type === "file" && f.name !== "meta.json");
+              if (audioFile) {
+                setStep(4);
+                setProgress(90);
+                setStatus("تم الانتهاء! جارٍ جلب النتيجة من GitHub...", "");
+
+                let meta = null;
+                const metaFile = list.find((f) => f.name === "meta.json");
+                if (metaFile) {
+                  try {
+                    const mRes = await fetchWithTimeout(metaFile.download_url, {}, 20000);
+                    if (mRes.ok) meta = await mRes.json();
+                  } catch { /* اختياري */ }
+                }
+
+                let dlUrl = audioFile.download_url;
+                let blobUrl = dlUrl;
+                try {
+                  const res = await ghApi(`/repos/${job.repo}/contents/${encodeRepoPath(audioFile.path)}`, {
+                    raw: true,
+                    headers: { Accept: "application/vnd.github.raw+json" },
+                    timeoutMs: 120000,
+                  });
+                  const blob = await res.blob();
+                  blobUrl = URL.createObjectURL(blob);
+                } catch {
+                  // fallback to raw download_url for public repos
+                }
+
+                const ext = (audioFile.name.split(".").pop() || "mp3").toLowerCase();
+                outputs = [{
+                  name: audioFile.name,
+                  url: blobUrl,
+                  origUrl: job.origUrl || null,
+                  origSize: (meta && meta.orig_size) || job.origSize || 0,
+                  newSize: (meta && meta.new_size) || audioFile.size || 0,
+                  ext,
+                  bitrate: (meta && meta.bitrate) || job.bitrate || 64,
+                  sampleRate: (meta && meta.sample_rate) || 44100,
+                  channels: (meta && meta.channels) || 1,
+                }];
+
+                clearActiveJob();
+                completeSteps();
+                setProgress(100);
+                renderResults();
+                const saved = outputs[0].origSize > outputs[0].newSize
+                  ? formatSize(outputs[0].origSize - outputs[0].newSize)
+                  : null;
+                setStatus(saved ? `اكتمل الضغط السحابي! تم توفير ${saved}.` : "اكتمل الضغط السحابي بنجاح!", "ok");
+                return;
+              }
+            }
+          } catch (err) {
+            if (!err || err.status !== 404) {
+              setStatus("بانتظار استقرار الشبكة لإكمال المتابعة...", "warn");
+            }
+          }
+
+          // Check workflow run status to detect failures early
+          try {
+            const runs = await ghApi(`/repos/${job.repo}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=5`, { retries: 0 });
+            const matched = (runs.workflow_runs || []).find((r) => (r.name || "").includes(job.jobId));
+            if (matched) {
+              if (matched.status === "completed" && matched.conclusion !== "success") {
+                clearActiveJob();
+                throw new Error(`توقف سير العمل السحابي بحالة (${matched.conclusion}). راجع سجل Actions في المستودع.`);
+              }
+              const elapsedSec = Math.round((Date.now() - startedAt) / 1000);
+              const label = matched.status === "in_progress" ? "FFmpeg يضغط الملف الآن..." : "في طابور GitHub Actions...";
+              setStatus(`${label} (${elapsedSec} ثانية — يمكنك إغلاق التطبيق والعودة لاحقًا)`, "");
+              setProgress(matched.status === "in_progress" ? 75 : 55);
+            }
+          } catch (err) {
+            if (err && err.message && err.message.includes("توقف سير العمل")) throw err;
+          }
+
+          await waitOrWake(delay);
+          delay = Math.min(delay + 2000, MAX_POLL_MS);
+        }
+      }
+
+      async function runCloudCompression() {
+        const repo = getRepo();
+        const token = getToken();
+        if (!token) {
+          els.cloudSettings.open = true;
+          showCloudMsg("أدخل GitHub PAT Token أولًا لتشغيل الوضع السحابي.", "error", true);
+          setStatus("مطلوب GitHub PAT Token في إعدادات السحابة.", "error");
+          return;
+        }
+
+        const isUrl = cloudSource === "url";
+        const srcUrl = els.sourceUrl.value.trim();
+        const item = !isUrl ? items[Math.min(activeIndex, items.length - 1)] : null;
+
+        if (isUrl && !/^https?:\/\/.+/i.test(srcUrl)) {
+          setStatus("أدخل رابطًا صالحًا يبدأ بـ http:// أو https://.", "error");
+          return;
+        }
+        if (!isUrl && !item) {
+          setStatus("اختر ملفًا صوتيًا أولًا.", "error");
+          return;
+        }
+        if (!isUrl && item.file.size > MAX_CLOUD_BYTES) {
+          setStatus("حجم الملف يتجاوز 200 ميجابايت للرفع المباشر. استخدم خيار الرابط المباشر بدلًا من ذلك.", "error");
+          return;
+        }
+
+        cancelled = false;
+        clearResults();
+        setBusy(true);
+        setProgress(5);
+
+        try {
+          setStep(1);
+          setStatus("تجهيز الجلسة والتحقق من المستودع...", "");
+          const repoInfo = await ghApi(`/repos/${repo}`);
+          const branch = repoInfo.default_branch || "main";
+
+          const jobId = Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+          const plan = resolvePlanForItem(item);
+          let filePath = "";
+          let chunksCount = 0;
+
+          setStep(2);
+          if (!isUrl) {
+            const safeName = item.file.name.replace(/[\\/:*?"<>|\r\n]+/g, "_");
+            filePath = `tmp/${jobId}/${safeName}`;
+
+            if (item.file.size > CHUNK_SIZE) {
+              chunksCount = Math.ceil(item.file.size / CHUNK_SIZE);
+              for (let i = 0; i < chunksCount; i++) {
+                if (cancelled) break;
+                const slice = item.file.slice(i * CHUNK_SIZE, Math.min(item.file.size, (i + 1) * CHUNK_SIZE));
+                const partPath = `tmp/${jobId}/part-${String(i).padStart(3, "0")}`;
+                setStatus(`رفع الجزء ${i + 1} من ${chunksCount}...`, "");
+                setProgress(10 + Math.round(((i + 0.5) / chunksCount) * 35));
+                const b64 = await blobToBase64(slice);
+                await ghApi(`/repos/${repo}/contents/${encodeRepoPath(partPath)}`, {
+                  method: "PUT",
+                  timeoutMs: 120000,
+                  body: JSON.stringify({ message: `Upload chunk ${i + 1}/${chunksCount} for ${jobId}`, content: b64, branch }),
+                });
+              }
+            } else {
+              setStatus(`رفع "${item.file.name}" إلى GitHub...`, "");
+              setProgress(25);
+              const b64 = await blobToBase64(item.file);
+              await ghApi(`/repos/${repo}/contents/${encodeRepoPath(filePath)}`, {
+                method: "PUT",
+                timeoutMs: 120000,
+                body: JSON.stringify({ message: `Upload temp audio for ${jobId}`, content: b64, branch }),
+              });
+            }
+          } else {
+            setStatus("إرسال الرابط إلى GitHub Actions...", "");
+            setProgress(35);
+          }
+
+          if (cancelled) {
+            resetSteps();
+            setProgress(0);
+            setStatus("تم إيقاف العملية.", "warn");
+            return;
+          }
+
+          setStep(3);
+          setProgress(48);
+          setStatus("تشغيل سير العمل (FFmpeg) على GitHub Actions...", "");
+
+          await ghApi(`/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+            method: "POST",
+            raw: true,
+            body: JSON.stringify({
+              ref: branch,
+              inputs: {
+                job_id: jobId,
+                file_path: filePath,
+                source_url: isUrl ? srcUrl : "",
+                chunks_count: String(chunksCount),
+                format: plan.format,
+                bitrate: String(plan.bitrate),
+                target_mb: mode === "target" ? String(plan.targetMb) : "0",
+                sample_rate: els.sampleRate.value,
+                channels: els.channels.value,
+                normalize: String(els.optNormalize.checked),
+                highpass: String(els.optHighpass.checked),
+                trim: String(els.optTrim.checked),
+              },
+            }),
+          });
+
+          const activeJob = {
+            jobId,
+            repo,
+            branch,
+            startedAt: Date.now(),
+            origSize: item ? item.file.size : 0,
+            origUrl: item ? item.url : null,
+            bitrate: plan.bitrate,
+          };
+          saveActiveJob(activeJob);
+
+          await pollCloudJob(activeJob);
+        } catch (err) {
+          if (!cancelled) {
+            setStatus("خطأ سحابي: " + (err && err.message ? err.message : err), "error");
+          }
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function resumePendingCloudJob() {
+        const job = loadActiveJob();
+        if (!job || !hybridUnlocked || !getToken()) return;
+        setEngine("cloud");
+        cancelled = false;
+        setBusy(true);
+        setStatus("تم العثور على عملية سحابية قيد التنفيذ — جارٍ استئناف المتابعة...", "");
+        try {
+          await pollCloudJob(job);
+        } catch (err) {
+          if (!cancelled) {
+            setStatus("خطأ أثناء الاستئناف: " + (err && err.message ? err.message : err), "error");
+          }
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      // ---------- عرض النتائج ومقارنة A/B ----------
+
       function clearResults() {
-        outputs.forEach((o) => URL.revokeObjectURL(o.url));
+        outputs.forEach((o) => { if (o.url && o.url.startsWith("blob:")) URL.revokeObjectURL(o.url); });
         outputs = [];
         els.resultsList.innerHTML = "";
         els.results.hidden = true;
@@ -1878,8 +2674,10 @@
           const stats = document.createElement("div");
           stats.className = "result-stats";
           stats.innerHTML =
-            `<span class="mono">${formatSize(out.origSize)} → ${formatSize(out.newSize)}</span>` +
-            `<span class="saving-tag ${pct > 0 ? "" : "neutral"} mono">${pct > 0 ? `-${pct}%` : `+${Math.abs(pct)}%`}</span>` +
+            (out.origSize > 0
+              ? `<span class="mono">${formatSize(out.origSize)} → ${formatSize(out.newSize)}</span>` +
+                `<span class="saving-tag ${pct > 0 ? "" : "neutral"} mono">${pct > 0 ? `-${pct}%` : `+${Math.abs(pct)}%`}</span>`
+              : `<span class="mono">${formatSize(out.newSize)}</span>`) +
             `<span class="mono">${out.bitrate}k · ${(out.sampleRate / 1000).toFixed(1)}kHz</span>`;
 
           meta.append(title, stats);
@@ -1893,45 +2691,47 @@
 
           top.append(info, dlBtn);
 
-          // Built-in A/B Comparison Player
           const ab = document.createElement("div");
           ab.className = "ab-player";
-
-          const toggle = document.createElement("div");
-          toggle.className = "ab-toggle";
-
-          const btnComp = document.createElement("button");
-          btnComp.type = "button";
-          btnComp.className = "ab-btn active";
-          btnComp.textContent = "المضغوط";
-
-          const btnOrig = document.createElement("button");
-          btnOrig.type = "button";
-          btnOrig.className = "ab-btn";
-          btnOrig.textContent = "الأصلي";
 
           const audio = document.createElement("audio");
           audio.controls = true;
           audio.preload = "metadata";
           audio.src = out.url;
 
-          const switchSource = (isCompressed) => {
-            const wasPlaying = !audio.paused;
-            const t = audio.currentTime || 0;
-            btnComp.classList.toggle("active", isCompressed);
-            btnOrig.classList.toggle("active", !isCompressed);
-            audio.src = isCompressed ? out.url : out.origUrl;
-            audio.addEventListener("loadedmetadata", () => {
-              audio.currentTime = Math.min(t, audio.duration || t);
-              if (wasPlaying) audio.play().catch(() => {});
-            }, { once: true });
-          };
+          if (out.origUrl) {
+            const toggle = document.createElement("div");
+            toggle.className = "ab-toggle";
 
-          btnComp.addEventListener("click", () => switchSource(true));
-          btnOrig.addEventListener("click", () => switchSource(false));
+            const btnComp = document.createElement("button");
+            btnComp.type = "button";
+            btnComp.className = "ab-btn active";
+            btnComp.textContent = "المضغوط";
 
-          toggle.append(btnComp, btnOrig);
-          ab.append(toggle, audio);
+            const btnOrig = document.createElement("button");
+            btnOrig.type = "button";
+            btnOrig.className = "ab-btn";
+            btnOrig.textContent = "الأصلي";
+
+            const switchSource = (isCompressed) => {
+              const wasPlaying = !audio.paused;
+              const t = audio.currentTime || 0;
+              btnComp.classList.toggle("active", isCompressed);
+              btnOrig.classList.toggle("active", !isCompressed);
+              audio.src = isCompressed ? out.url : out.origUrl;
+              audio.addEventListener("loadedmetadata", () => {
+                audio.currentTime = Math.min(t, audio.duration || t);
+                if (wasPlaying) audio.play().catch(() => {});
+              }, { once: true });
+            };
+
+            btnComp.addEventListener("click", () => switchSource(true));
+            btnOrig.addEventListener("click", () => switchSource(false));
+            toggle.append(btnComp, btnOrig);
+            ab.append(toggle, audio);
+          } else {
+            ab.append(audio);
+          }
 
           card.append(top, ab);
           els.resultsList.appendChild(card);
@@ -1940,88 +2740,93 @@
         els.results.hidden = false;
       }
 
-      async function startCompression() {
-        if (!items.length || busy) return;
-        cancelled = false;
-        clearResults();
-        setBusy(true);
-        setProgress(0);
+      // ---------- المفتاح السري لفتح الوضع الهجين ----------
 
-        const ctx = getAudioContext();
-        const total = items.length;
-
-        try {
-          for (let i = 0; i < total; i++) {
-            if (cancelled) break;
-            const item = items[i];
-            const plan = resolvePlanForItem(item);
-            const prefix = total > 1 ? `[${i + 1}/${total}] ` : "";
-
-            setStep(1);
-            setStatus(`${prefix}قراءة وفك ترميز "${item.file.name}"...`, "");
-            setProgress(Math.round((i / total) * 100));
-
-            const rawBuf = await item.file.arrayBuffer();
-            if (cancelled) break;
-            const decoded = await ctx.decodeAudioData(rawBuf.slice(0));
-
-            setStep(2);
-            setStatus(`${prefix}إعادة التشكيل والمعالجة الصوتية (${(plan.sampleRate / 1000).toFixed(1)} kHz)...`, "");
-            const rendered = await preprocessAudio(decoded, plan.sampleRate, plan.channels, els.optHighpass.checked);
-            if (cancelled) break;
-
-            setStep(3);
-            setStatus(`${prefix}جارٍ الضغط والترميز (${plan.format.toUpperCase()})...`, "");
-
-            const encoded = await encodeInWorker(rendered, plan, (pct) => {
-              const overall = Math.round(((i + pct / 100) / total) * 100);
-              setProgress(overall);
-              setStatus(`${prefix}جارٍ الترميز... ${pct}%`, "");
-            });
-
-            if (cancelled) break;
-
-            const blob = new Blob([encoded.buffer], { type: encoded.mime });
-            const baseName = item.file.name.replace(/\.[^.]+$/, "");
-            const outName = `${baseName}_compressed.${encoded.ext}`;
-
-            outputs.push({
-              name: outName,
-              blob,
-              url: URL.createObjectURL(blob),
-              origUrl: item.url,
-              origSize: item.file.size,
-              newSize: blob.size,
-              ext: encoded.ext,
-              bitrate: encoded.actualBitrate,
-              sampleRate: encoded.sampleRate,
-              channels: encoded.channels,
-            });
-          }
-
-          if (cancelled) {
-            resetSteps();
-            setProgress(0);
-            setStatus("تم إلغاء عملية الضغط.", "warn");
-          } else {
-            completeSteps();
-            setProgress(100);
-            renderResults();
-            const totalOrig = outputs.reduce((s, o) => s + o.origSize, 0);
-            const totalNew = outputs.reduce((s, o) => s + o.newSize, 0);
-            const saved = Math.max(0, totalOrig - totalNew);
-            setStatus(`اكتمل الضغط بنجاح! تم توفير ${formatSize(saved)} من المساحة.`, "ok");
-          }
-        } catch (err) {
-          if (!cancelled) {
-            setStatus("حدث خطأ أثناء الضغط: " + (err && err.message ? err.message : err), "error");
-          }
-        } finally {
-          setBusy(false);
-        }
+      function unlockHybrid(openPanel) {
+        hybridUnlocked = true;
+        storageSet(LS_HYBRID, "1");
+        els.brandLogo.classList.add("pulse");
+        setTimeout(() => els.brandLogo.classList.remove("pulse"), 500);
+        applyHybridVisibility();
+        if (openPanel && !getToken()) els.cloudSettings.open = true;
+        setStatus("تم تفعيل الوضع الهجين (المحلي + السحابي).", "ok");
       }
 
-      // ---------- Events ----------
+      els.brandLogo.addEventListener("click", () => {
+        tapCount++;
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          if (!hybridUnlocked) {
+            unlockHybrid(true);
+          } else {
+            els.brandLogo.classList.add("pulse");
+            setTimeout(() => els.brandLogo.classList.remove("pulse"), 350);
+          }
+        }
+      });
+
+      els.lockHybridBtn.addEventListener("click", () => {
+        hybridUnlocked = false;
+        storageRemove(LS_HYBRID);
+        clearActiveJob();
+        els.cloudSettings.open = false;
+        applyHybridVisibility();
+        setStatus("تم إخفاء الوضع السحابي والعودة للوضع المحلي.", "");
+      });
+
+      // ---------- أحداث الإعدادات السحابية ----------
+
+      els.editRepoBtn.addEventListener("click", () => {
+        els.repoField.hidden = !els.repoField.hidden;
+        if (!els.repoField.hidden) els.cloudRepo.focus();
+      });
+
+      els.toggleToken.addEventListener("click", () => {
+        const isPw = els.cloudToken.type === "password";
+        els.cloudToken.type = isPw ? "text" : "password";
+        els.toggleToken.textContent = isPw ? "إخفاء" : "إظهار";
+      });
+
+      els.saveCloudBtn.addEventListener("click", () => {
+        const repo = getRepo();
+        const token = els.cloudToken.value.trim();
+        storageSet(LS_REPO, repo);
+        if (token) storageSet(LS_TOKEN, token);
+        else storageRemove(LS_TOKEN);
+        updateCloudSummary();
+        showCloudMsg("تم حفظ إعدادات السحابة في هذا المتصفح.", "");
+      });
+
+      els.testCloudBtn.addEventListener("click", async () => {
+        const repo = getRepo();
+        const token = els.cloudToken.value.trim();
+        if (!token) {
+          showCloudMsg("أدخل PAT Token أولًا.", "error");
+          return;
+        }
+        showCloudMsg("جارٍ اختبار الاتصال...", "warn", true);
+        try {
+          const data = await ghApi(`/repos/${repo}`, { token, retries: 0 });
+          const perm = data.permissions || {};
+          if (perm.push) {
+            showCloudMsg(`الاتصال ناجح بـ ${data.full_name} (صلاحيات الكتابة مفعّلة).`, "");
+          } else {
+            showCloudMsg(`تم الوصول إلى ${data.full_name}، لكن التوكن يحتاج صلاحية Contents و Actions.`, "warn", true);
+          }
+        } catch (err) {
+          showCloudMsg("فشل الاتصال: " + (err && err.message ? err.message : err), "error", true);
+        }
+      });
+
+      // ---------- أحداث الواجهة الرئيسية ----------
+
+      els.engLocal.addEventListener("click", () => setEngine("local"));
+      els.engCloud.addEventListener("click", () => setEngine("cloud"));
+      els.srcFile.addEventListener("click", () => setCloudSource("file"));
+      els.srcUrl.addEventListener("click", () => setCloudSource("url"));
+      els.sourceUrl.addEventListener("input", updateStartButtonState);
 
       els.tabQuality.addEventListener("click", () => setMode("quality"));
       els.tabTarget.addEventListener("click", () => setMode("target"));
@@ -2039,17 +2844,11 @@
       });
 
       ["dragenter", "dragover"].forEach((ev) => {
-        els.drop.addEventListener(ev, (e) => {
-          e.preventDefault();
-          els.drop.classList.add("dragover");
-        });
+        els.drop.addEventListener(ev, (e) => { e.preventDefault(); els.drop.classList.add("dragover"); });
       });
 
       ["dragleave", "drop"].forEach((ev) => {
-        els.drop.addEventListener(ev, (e) => {
-          e.preventDefault();
-          els.drop.classList.remove("dragover");
-        });
+        els.drop.addEventListener(ev, (e) => { e.preventDefault(); els.drop.classList.remove("dragover"); });
       });
 
       els.drop.addEventListener("drop", (e) => {
@@ -2064,7 +2863,9 @@
         if (!cfg) return;
         activePreset = key;
         [...els.presets.children].forEach((b) => b.classList.toggle("active", b === btn));
-        els.format.value = cfg.format;
+        if (engine === "local" || (els.format.value !== "opus" && els.format.value !== "m4a")) {
+          els.format.value = cfg.format;
+        }
         const idx = BITRATES.indexOf(cfg.bitrate);
         if (idx >= 0) {
           els.bitrateSlider.value = String(idx);
@@ -2116,18 +2917,23 @@
         showSaved("تمت استعادة الإعدادات الافتراضية.");
       });
 
-      els.startBtn.addEventListener("click", startCompression);
+      els.startBtn.addEventListener("click", () => {
+        if (engine === "cloud") runCloudCompression();
+        else runLocalCompression();
+      });
 
       els.cancelBtn.addEventListener("click", () => {
         cancelled = true;
+        triggerWake();
         if (activeWorker) {
           activeWorker.terminate();
           activeWorker = null;
         }
+        releaseWakeLock();
         setBusy(false);
         resetSteps();
         setProgress(0);
-        setStatus("تم إلغاء عملية الضغط.", "warn");
+        setStatus(engine === "cloud" ? "تم إيقاف المتابعة (تستمر العملية في GitHub إن كانت قد بدأت)." : "تم إلغاء عملية الضغط.", "warn");
       });
 
       els.downloadAllBtn.addEventListener("click", () => {
@@ -2137,10 +2943,19 @@
       });
 
       window.addEventListener("resize", () => {
-        if (items.length) drawWaveform(items[Math.min(activeIndex, items.length - 1)].peaks);
+        if (items.length && items[Math.min(activeIndex, items.length - 1)].peaks) {
+          drawWaveform(items[Math.min(activeIndex, items.length - 1)].peaks);
+        }
       });
 
-      // PWA Install Prompt
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && busy) triggerWake();
+      });
+
+      window.addEventListener("online", () => {
+        if (busy) triggerWake();
+      });
+
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstall = e;
@@ -2155,14 +2970,29 @@
         els.installBtn.hidden = true;
       });
 
-      // Service Worker Registration
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
           navigator.serviceWorker.register("./sw.js").catch(() => {});
         });
       }
 
+      // ---------- التهيئة ----------
+
       loadPrefs();
+      els.cloudRepo.value = storageGet(LS_REPO) || detectDefaultRepo();
+      els.cloudToken.value = storageGet(LS_TOKEN);
+
+      const hash = (location.hash || "").toLowerCase();
+      if (hash === "#hybrid" || hash === "#cloud") {
+        storageSet(LS_HYBRID, "1");
+        try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+      }
+
+      hybridUnlocked = storageGet(LS_HYBRID) === "1";
+      applyHybridVisibility();
+      if (hybridUnlocked) {
+        resumePendingCloudJob();
+      }
     })();
   </script>
 </body>
